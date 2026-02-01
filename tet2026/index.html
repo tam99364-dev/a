@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ Ba Lì Xì Siêu Icon 2026</title>
+    <style>
+        :root { --gold: #ffd700; --red: #d40000; --paper: #fffdf0; }
+        body { margin: 0; background: #2c0000; font-family: 'Arial', sans-serif; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; align-items: center; perspective: 2000px; }
+        canvas { position: absolute; top: 0; left: 0; z-index: 1; }
+        
+        /* Hiệu ứng rơi */
+        .falling-lixi { position: absolute; top: -50px; z-index: 2; font-size: 25px; animation: fall linear forwards; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .header { position: relative; z-index: 15; text-align: center; color: var(--gold); margin: 20px 10px; text-shadow: 2px 2px 4px #000; }
+        .container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; width: 100%; position: relative; z-index: 10; padding-bottom: 50px; }
+
+        /* PHONG BAO */
+        .envelope { position: relative; width: 150px; height: 210px; background: #b30000; border-radius: 5px 12px; border: 2px solid var(--gold); cursor: pointer; transition: 0.3s; }
+        .envelope:hover { transform: translateY(-5px); }
+        .flap { position: absolute; top: -2px; left: -2px; width: 154px; height: 90px; background: #d40000; border: 2px solid var(--gold); clip-path: polygon(0% 0%, 100% 0%, 100% 25%, 50% 100%, 0% 25%); transform-origin: top; transition: transform 0.8s ease; z-index: 12; }
+        .tet-seal { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); width: 55px; height: 55px; background: #e60000; border: 3px double var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 20; }
+        .open .flap { transform: rotateX(150deg); z-index: 5; }
+        .open .tet-seal { opacity: 0; }
+
+        /* THIỆP */
+        .card-container { position: fixed; top: 50%; left: 50%; width: 90vw; max-width: 350px; height: 500px; transform: translate(-50%, -50%) scale(0); opacity: 0; z-index: 100; transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transform-style: preserve-3d; }
+        .show-card { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
+        .card { width: 100%; height: 100%; transform-style: preserve-3d; position: relative; cursor: pointer; }
+        .page { position: absolute; width: 100%; height: 100%; border: 6px double var(--gold); border-radius: 12px; box-sizing: border-box; backface-visibility: hidden; }
+        .page-right { background: var(--paper); z-index: 1; color: #b30000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        .page-left-group { position: absolute; width: 100%; height: 100%; transform-origin: left; transition: transform 0.8s ease; transform-style: preserve-3d; z-index: 2; }
+        .card.is-open .page-left-group { transform: rotateY(-170deg); }
+        .front { background: #d40000; color: var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .back { background: var(--paper); transform: rotateY(180deg); overflow: hidden; position: relative; }
+
+        /* ALBUM & ICON SINH ĐỘNG */
+        .photo { position: absolute; background: white; padding: 5px 5px 15px 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border: 1px solid #ddd; z-index: 2; }
+        .photo img { width: 100%; height: 100%; object-fit: cover; }
+        .icon-decor { position: absolute; font-size: 30px; z-index: 5; pointer-events: none; filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2)); }
+
+        /* Layout 1: Chéo */
+        .lay1-p1 { width: 110px; height: 130px; top: 30px; left: 20px; transform: rotate(-8deg); }
+        .lay1-p2 { width: 110px; height: 130px; top: 110px; right: 20px; transform: rotate(10deg); }
+        .lay1-p3 { width: 130px; height: 150px; bottom: 50px; left: 50px; transform: rotate(-5deg); }
+
+        /* Layout 2: Dọc */
+        .lay2-p1 { width: 160px; height: 110px; top: 30px; left: 50%; transform: translateX(-50%) rotate(2deg); }
+        .lay2-p2 { width: 160px; height: 110px; top: 170px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+        .lay2-p3 { width: 160px; height: 110px; bottom: 60px; left: 50%; transform: translateX(-50%) rotate(1deg); }
+
+        /* Layout 3: Tập trung */
+        .lay3-p1 { width: 200px; height: 250px; top: 40px; left: 50%; transform: translateX(-50%); }
+        .lay3-p2 { width: 100px; height: 100px; bottom: 40px; left: 30px; transform: rotate(-10deg); }
+        .lay3-p3 { width: 100px; height: 100px; bottom: 40px; right: 30px; transform: rotate(10deg); }
+
+        .close-btn { position: absolute; top: -45px; right: 0; background: var(--gold); padding: 5px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; z-index: 110; }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="header">
+    <h1>CHÚC MỪNG NĂM MỚI 2026 ❤️</h1>
+    <div style="color: yellow; font-size: 0.9rem;">MỞ LÌ XÌ ĐI NÀOOO 🧧 🌸 🧨</div>
+</div>
+
+<div class="container">
+    <div class="envelope" onclick="openEnv(1)"><div class="flap"></div><div class="tet-seal">🧧</div></div>
+    <div class="envelope" onclick="openEnv(2)"><div class="flap"></div><div class="tet-seal">🌸</div></div>
+    <div class="envelope" onclick="openEnv(3)"><div class="flap"></div><div class="tet-seal">🧨</div></div>
+</div>
+
+<div class="card-container" id="card-1">
+    <div class="close-btn" onclick="closeAll()">QUAY ĐẦU</div>
+    <div class="card" onclick="this.classList.toggle('is-open')">
+        <div class="page-left-group">
+            <div class="page front"><h2>🧧 MAY MẮN 🧧</h2><p>Chạm để mở ❤️</p></div>
+            <div class="page back">
+                <span class="icon-decor" style="top:10px; left:10px;">✨</span>
+                <span class="icon-decor" style="top:40%; right:10px;">🌸</span>
+                <span class="icon-decor" style="bottom:20px; left:20px;">🧧</span>
+                <span class="icon-decor" style="bottom:100px; right:30px;">🏮</span>
+                
+                <div class="photo lay1-p1"><img src="anh001/02.jpg"></div>
+                <div class="photo lay1-p2"><img src="anh001/03.jpg"></div>
+                <div class="photo lay1-p3"><img src="anh001/04.jpg"></div>
+            </div>
+        </div>
+        <div class="page page-right">
+            <h3>Hạnh Phúc ✨</h3>
+            <p>Chúc bé năm mới rạng ngời<br>Vạn điều như ý, thảnh thơi cả ngày!</p>
+            <div style="font-size: 30px;">💖💖💖</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-container" id="card-2">
+    <div class="close-btn" onclick="closeAll()">QUAY ĐẦU</div>
+    <div class="card" onclick="this.classList.toggle('is-open')">
+        <div class="page-left-group">
+            <div class="page front"><h2>🌸 AN KHANG 🌸</h2><p>Chạm để mở ❤️</p></div>
+            <div class="page back">
+                <span class="icon-decor" style="top:20px; right:50px;">🧨</span>
+                <span class="icon-decor" style="top:50%; left:10px;">🪁</span>
+                <span class="icon-decor" style="bottom:10px; right:10px;">🧸</span>
+                <span class="icon-decor" style="top:150px; right:20px;">✨</span>
+
+                <div class="photo lay2-p1"><img src="anh001/06.jpg"></div>
+                <div class="photo lay2-p2"><img src="anh001/07.jpg"></div>
+                <div class="photo lay2-p3"><img src="anh001/05.jpg"></div>
+            </div>
+        </div>
+        <div class="page page-right">
+            <h3>Bình An ✨</h3>
+            <p>Ăn ngon ngủ kỹ bé ơi<br>Lúc nào cũng thấy vận may mỉm cười!</p>
+            <div style="font-size: 30px;">🌸🌸🌸</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-container" id="card-3">
+    <div class="close-btn" onclick="closeAll()">QUAY ĐẦU</div>
+    <div class="card" onclick="this.classList.toggle('is-open')">
+        <div class="page-left-group">
+            <div class="page front"><h2>🧨 VUI VẺ 🧨</h2><p>Chạm để mở ❤️</p></div>
+            <div class="page back">
+                <span class="icon-decor" style="top:10px; left:50%; transform:translateX(-50%);">🏮</span>
+                <span class="icon-decor" style="bottom:150px; left:10px;">🧧</span>
+                <span class="icon-decor" style="bottom:150px; right:10px;">✨</span>
+                <span class="icon-decor" style="bottom:10px; left:50%; transform:translateX(-50%);">🥂</span>
+
+                <div class="photo lay3-p1"><img src="anh001/09.jpg"></div>
+                <div class="photo lay3-p2"><img src="anh001/10.jpg"></div>
+                <div class="photo lay3-p3"><img src="anh001/11.jpg"></div>
+            </div>
+        </div>
+        <div class="page page-right">
+            <h3>Rực Rỡ ✨</h3>
+            <p>2026 tuyệt vời<br>Nụ cười luôn nở, rạng ngời tương lai!</p>
+            <div style="font-size: 30px;">🧧🧧🧧</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Lì xì bay
+    function createLixi() {
+        const lixis = ['🧧', '🌸', '✨', '❤️', '🏮'];
+        const lixi = document.createElement('div');
+        lixi.className = 'falling-lixi';
+        lixi.innerText = lixis[Math.floor(Math.random() * lixis.length)];
+        lixi.style.left = Math.random() * 100 + 'vw';
+        lixi.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(lixi);
+        setTimeout(() => lixi.remove(), 5000);
+    }
+    setInterval(createLixi, 300);
+
+    function openEnv(id) {
+        event.currentTarget.classList.add('open');
+        setTimeout(() => {
+            document.getElementById('card-' + id).classList.add('show-card');
+        }, 600);
+    }
+
+    function closeAll() {
+        document.querySelectorAll('.card-container').forEach(c => c.classList.remove('show-card'));
+        document.querySelectorAll('.envelope').forEach(e => e.classList.remove('open'));
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('is-open'));
+    }
+
+    // Pháo hoa nền
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    let particles = [];
+    function animate() {
+        requestAnimationFrame(animate);
+        ctx.fillStyle = 'rgba(44, 0, 0, 0.2)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        particles.forEach((p, i) => {
+            p.v.y += 0.05; p.x += p.v.x; p.y += p.v.y; p.a -= 0.01;
+            ctx.save(); ctx.globalAlpha = p.a; ctx.beginPath();
+            ctx.arc(p.x, p.y, 2, 0, 7); ctx.fillStyle = p.c; ctx.fill(); ctx.restore();
+            if(p.a<=0) particles.splice(i,1);
+        });
+        if(Math.random()<0.08) {
+            let x=Math.random()*canvas.width, y=Math.random()*canvas.height/2, c=`hsl(${Math.random()*360},70%,60%)`;
+            for(let i=0; i<40; i++) particles.push({x,y,c,v:{x:(Math.random()-0.5)*12,y:(Math.random()-0.5)*12},a:1});
+        }
+    }
+    animate();
+</script>
+</body>
+</html>
